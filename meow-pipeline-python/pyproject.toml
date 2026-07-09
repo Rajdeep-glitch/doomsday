@@ -1,0 +1,78 @@
+[project]
+name = "meow-pipeline"
+version = "1.0.0"
+description = "Production-grade async web scraping, technology detection, and company enrichment pipeline"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "ISC" }
+
+dependencies = [
+    # Async HTTP client — HTTP/2, connection pooling, browser-mimic headers
+    "httpx[http2]>=0.27.0",
+    # Async PostgreSQL driver
+    "asyncpg>=0.29.0",
+    # ORM + async session management
+    "sqlalchemy[asyncio]>=2.0.0",
+    # Configuration & environment validation
+    "pydantic>=2.7.0",
+    "pydantic-settings>=2.3.0",
+    # Fast C-based HTML parser (10x faster than BeautifulSoup)
+    "selectolax>=0.3.21",
+    # Async DNS resolution
+    "dnspython>=2.6.1",
+    # Structured logging
+    "structlog>=24.2.0",
+    # Retry policies with exponential back-off
+    "tenacity>=8.3.0",
+    # Circuit breaker pattern for external APIs
+    "pybreaker>=1.2.0",
+    # Process metrics (CPU, RAM)
+    "psutil>=5.9.8",
+    # Colorized terminal output for development
+    "rich>=13.7.1",
+    # Headless browser automation
+    "playwright>=1.40.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.2.0",
+    "pytest-asyncio>=0.23.7",
+    "pytest-cov>=5.0.0",
+    "httpx[http2]>=0.27.0",
+    "anyio>=4.4.0",
+    "ruff>=0.4.9",
+    "mypy>=1.10.0",
+]
+
+[project.scripts]
+meow-run = "run:main"
+
+[build-system]
+requires = ["setuptools>=70"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = [
+    "core*", "config*", "domain*", "monitoring*",
+    "storage*", "services*", "parsers*", "detectors*",
+    "adapters*", "discovery*", "scheduler*", "sdk*", "tests*",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

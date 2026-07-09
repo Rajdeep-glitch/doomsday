@@ -1,0 +1,2 @@
+[console_scripts]
+meow-run = run:main

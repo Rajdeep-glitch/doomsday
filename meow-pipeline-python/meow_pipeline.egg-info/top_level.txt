@@ -1,0 +1,7 @@
+config
+core
+domain
+monitoring
+services
+storage
+tests
