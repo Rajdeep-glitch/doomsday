@@ -1,0 +1,30 @@
+name: Daily Company Discovery
+
+on:
+  schedule:
+    # Run daily at 03:00 UTC
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run company discovery
+        run: npx tsx src/discovery/run.ts
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          MEOW_API_URL: ${{ secrets.MEOW_API_URL }}
+          PRODUCTHUNT_TOKEN: ${{ secrets.PRODUCTHUNT_TOKEN }}

@@ -1,0 +1,34 @@
+{
+  "name": "meow-pipeline",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "tsx src/run.ts",
+    "discover": "tsx src/discovery/run.ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DataIncluderProjects/meow-pipeline.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/DataIncluderProjects/meow-pipeline/issues"
+  },
+  "homepage": "https://github.com/DataIncluderProjects/meow-pipeline#readme",
+  "dependencies": {
+    "cheerio": "^1.2.0",
+    "dotenv": "^17.4.2",
+    "drizzle-orm": "^0.45.2",
+    "node-fetch": "^3.3.2",
+    "postgres": "^3.4.9"
+  },
+  "devDependencies": {
+    "@types/node": "^26.1.0",
+    "tsx": "^4.23.0",
+    "typescript": "^6.0.3"
+  }
+}

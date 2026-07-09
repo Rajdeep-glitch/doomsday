@@ -1,0 +1,432 @@
+/* Fonts loaded via <link> in layout.tsx */
+
+@import "tailwindcss";
+
+/* ─── Design Tokens ─────────────────────────────────────────── */
+:root {
+  /* Backgrounds */
+  --bg-base:        #080a10;
+  --bg-surface:     #0f111a;
+  --bg-elevated:    #161824;
+  --bg-hover:       #1e2132;
+  --bg-active:      #262a40;
+
+  /* Borders */
+  --border-subtle:  #1e2236;
+  --border-default: #2a2f4a;
+  --border-strong:  #3d4468;
+
+  /* Text */
+  --text-primary:   #edeef2;
+  --text-secondary: #8b92b4;
+  --text-muted:     #4f5470;
+  --text-inverse:   #080a10;
+
+  /* Accents */
+  --accent-blue:        #4f8ef7;
+  --accent-blue-dim:    #1e40af;
+  --accent-blue-bg:     #0f1e42;
+  --accent-blue-glow:   rgba(79, 142, 247, 0.15);
+  --accent-purple:      #a78bfa;
+  --accent-purple-bg:   #1e1040;
+  --accent-amber:       #f59e0b;
+  --accent-amber-bg:    #2e1f08;
+  --accent-green:       #34d399;
+  --accent-green-bg:    #0a2518;
+  --accent-rose:        #fb7185;
+  --accent-rose-bg:     #2a0a10;
+
+  /* Status */
+  --success:        #34d399;
+  --error:          #fb7185;
+  --warning:        #f59e0b;
+  --info:           #4f8ef7;
+
+  /* Shadows */
+  --shadow-xs:  0 1px 2px rgba(0,0,0,0.5);
+  --shadow-sm:  0 2px 6px rgba(0,0,0,0.5);
+  --shadow-md:  0 4px 16px rgba(0,0,0,0.6);
+  --shadow-lg:  0 8px 40px rgba(0,0,0,0.7);
+  --shadow-blue-glow: 0 0 32px rgba(79,142,247,0.18);
+
+  /* Radius */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
+
+  /* Gradients */
+  --gradient-brand: linear-gradient(135deg, #4f8ef7 0%, #a78bfa 100%);
+  --gradient-hero:  radial-gradient(ellipse 80% 60% at 50% -20%, rgba(79,142,247,0.18) 0%, transparent 70%);
+  --gradient-card:  linear-gradient(145deg, rgba(255,255,255,0.025) 0%, transparent 100%);
+}
+
+/* ─── Light Theme ───────────────────────────────────────────── */
+.light {
+  --bg-base:        #f2f3f8;
+  --bg-surface:     #ffffff;
+  --bg-elevated:    #f8f9fd;
+  --bg-hover:       #eef0f8;
+  --bg-active:      #e4e8f5;
+
+  --border-subtle:  #e2e5f0;
+  --border-default: #cdd2e8;
+  --border-strong:  #b0b8d8;
+
+  --text-primary:   #0d0f1a;
+  --text-secondary: #4a5180;
+  --text-muted:     #9aa0c0;
+  --text-inverse:   #f0f1f5;
+
+  --accent-blue:        #2563eb;
+  --accent-blue-dim:    #1d4ed8;
+  --accent-blue-bg:     #dbeafe;
+  --accent-blue-glow:   rgba(37,99,235,0.12);
+  --accent-purple:      #7c3aed;
+  --accent-purple-bg:   #ede9fe;
+  --accent-amber:       #d97706;
+  --accent-amber-bg:    #fef3c7;
+  --accent-green:       #059669;
+  --accent-green-bg:    #d1fae5;
+  --accent-rose:        #e11d48;
+  --accent-rose-bg:     #ffe4e6;
+
+  --success:        #059669;
+  --error:          #e11d48;
+  --warning:        #d97706;
+
+  --shadow-xs:  0 1px 2px rgba(0,0,0,0.06);
+  --shadow-sm:  0 2px 6px rgba(0,0,0,0.08);
+  --shadow-md:  0 4px 16px rgba(0,0,0,0.10);
+  --shadow-lg:  0 8px 40px rgba(0,0,0,0.12);
+  --shadow-blue-glow: 0 0 32px rgba(37,99,235,0.12);
+
+  --gradient-hero: radial-gradient(ellipse 80% 60% at 50% -20%, rgba(37,99,235,0.08) 0%, transparent 70%);
+}
+
+/* ─── Global Reset & Base ──────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  transition: background-color 0.2s ease, color 0.2s ease;
+  min-height: 100vh;
+}
+
+/* ─── Scrollbar ─────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+/* ─── Focus ring ────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ─── Utilities ─────────────────────────────────────────────── */
+.mono { font-family: 'JetBrains Mono', 'Fira Code', monospace; }
+.gradient-text {
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Card glass effect ─────────────────────────────────────── */
+.card-glass {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background-image: var(--gradient-card);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+.card-glass:hover {
+  border-color: var(--border-default);
+  box-shadow: var(--shadow-md);
+}
+
+/* ─── Animations ────────────────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to   { background-position: 200% 0; }
+}
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.5; }
+}
+@keyframes count-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in        { animation: fadeIn 0.3s ease forwards; }
+.animate-fade-in-down   { animation: fadeInDown 0.2s ease forwards; }
+.animate-fade-in-up     { animation: fadeInUp 0.25s ease forwards; }
+.animate-slide-in-left  { animation: slideInLeft 0.25s ease forwards; }
+.animate-count-up       { animation: count-up 0.35s ease forwards; }
+
+/* ─── Loading skeleton ──────────────────────────────────────── */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--bg-elevated) 25%,
+    var(--bg-hover) 50%,
+    var(--bg-elevated) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+  border-radius: var(--radius-xs);
+}
+
+/* ─── Spinner ───────────────────────────────────────────────── */
+.spinner {
+  width: 16px; height: 16px;
+  border: 2px solid var(--border-default);
+  border-top-color: var(--accent-blue);
+  border-radius: 50%;
+  animation: spin 0.65s linear infinite;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* ─── Stat badge ────────────────────────────────────────────── */
+.stat-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ─── Confidence bars ───────────────────────────────────────── */
+.confidence-bar {
+  height: 3px;
+  border-radius: 99px;
+  background: var(--border-default);
+  overflow: hidden;
+}
+.confidence-fill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  background: var(--gradient-brand);
+}
+
+/* ─── Table ─────────────────────────────────────────────────── */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.data-table th {
+  padding: 10px 16px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border-subtle);
+  white-space: nowrap;
+}
+.data-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  vertical-align: middle;
+}
+.data-table tr:hover td {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+.data-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* ─── NavBar ────────────────────────────────────────────────── */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(8, 10, 16, 0.85);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid var(--border-subtle);
+  transition: border-color 0.2s ease;
+}
+
+/* ─── Hero gradient background ──────────────────────────────── */
+.hero-bg {
+  position: relative;
+  overflow: hidden;
+}
+.hero-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gradient-hero);
+  pointer-events: none;
+}
+
+/* ─── Input ─────────────────────────────────────────────────── */
+.input-base {
+  width: 100%;
+  padding: 10px 14px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 14px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  outline: none;
+}
+.input-base:focus {
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 0 3px var(--accent-blue-glow);
+}
+.input-base::placeholder { color: var(--text-muted); }
+
+/* ─── Button variants ───────────────────────────────────────── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background: var(--gradient-brand);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: opacity 0.15s ease, transform 0.1s ease;
+}
+.btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+.btn-primary:active { transform: translateY(0); }
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.btn-ghost:hover {
+  background: var(--bg-hover);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+/* ─── Tech chip ─────────────────────────────────────────────── */
+.tech-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--accent-blue-bg);
+  color: var(--accent-blue);
+  border: 1px solid rgba(79, 142, 247, 0.2);
+}
+
+/* ─── Live dot ──────────────────────────────────────────────── */
+.live-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--success);
+  animation: pulse-glow 2s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+/* ─── Hero stat counter ─────────────────────────────────────── */
+.hero-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 20px 28px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.hero-stat:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-blue);
+}
+.hero-stat-value {
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  font-family: 'JetBrains Mono', monospace;
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-stat-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}

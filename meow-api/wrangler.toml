@@ -1,0 +1,12 @@
+name = "meow-api"
+main = "src/index.ts"
+compatibility_date = "2024-09-23"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+DATABASE_URL = "postgresql://postgres.eberxyrkzbbxxddmeabx:netaji1001200@aws-0-ap-northeast-1.pooler.supabase.com:6543/postgres"
+
+[[hyperdrive]]
+binding = "HYPERDRIVE"
+id = "5b1d5049167b402c836cf2bd6b83d244"
+localConnectionString = "postgresql://postgres.eberxyrkzbbxxddmeabx:netaji1001200@aws-0-ap-northeast-1.pooler.supabase.com:6543/postgres"
