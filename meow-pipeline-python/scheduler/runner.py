@@ -44,6 +44,27 @@ class PipelineRunner:
         self._active_job_ids: set[str] = set()
         self._shutdown_requested = False
 
+    async def reclaim_stuck_jobs(self, expiry_minutes: int = 15) -> int:
+        """Find and reset jobs stuck in 'running' state for longer than expiry_minutes."""
+        cutoff = datetime.now(timezone.utc) - timedelta(minutes=expiry_minutes)
+        async with self._factory() as session:
+            async with session.begin():
+                stmt = (
+                    update(CrawlJob)
+                    .where(CrawlJob.status == "running")
+                    .where(CrawlJob.updated_at <= cutoff)
+                    .values(
+                        status="pending",
+                        updated_at=datetime.now(timezone.utc),
+                        last_error="Job reclaimed: stuck in running state",
+                    )
+                )
+                res = await session.execute(stmt)
+                count = res.rowcount
+                if count > 0:
+                    _log.info("reclaimed_stuck_jobs", count=count, cutoff=cutoff.isoformat())
+                return count
+
     async def run_once(self) -> int:
         """Process all currently pending jobs with concurrent workers. Returns count processed."""
         if self._shutdown_requested:

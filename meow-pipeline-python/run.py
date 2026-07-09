@@ -221,6 +221,9 @@ async def main() -> None:
             concurrency=args.concurrency or settings.pipeline_concurrency,
         )
 
+        # Reclaim any stuck jobs from previous aborted/crashed runs
+        await runner.reclaim_stuck_jobs()
+
         try:
             if args.watch:
                 _log.info("watch_mode_start")
