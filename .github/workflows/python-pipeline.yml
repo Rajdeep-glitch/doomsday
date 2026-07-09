@@ -1,0 +1,41 @@
+name: Meow Python Pipeline
+
+on:
+  schedule:
+    - cron: '*/30 * * * *' # Runs every 30 minutes
+  workflow_dispatch: # Allows manual trigger from the GitHub Actions tab
+
+jobs:
+  run-crawler:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          cd meow-pipeline-python
+          pip install -e ".[dev]"
+
+      - name: Run Crawler
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          LOG_FORMAT: console
+          LOG_LEVEL: INFO
+          PIPELINE_CONCURRENCY: 5
+          ENABLE_DNS_SCAN: true
+          ENABLE_WEBSITE_SCAN: true
+          ENABLE_ATS_SCRAPING: true
+          ENABLE_CAREER_PAGE: true
+          ENABLE_RDAP: true
+          ENABLE_IP_GEO: true
+        run: |
+          cd meow-pipeline-python
+          python run.py
